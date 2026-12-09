@@ -4596,7 +4596,6 @@
   function rerenderCatalog() {
     const activeTab = document.querySelector('#catTabs button.active').dataset.tab;
     renderProducts(activeTab, document.getElementById('catSearchInput').value, false);
-    document.getElementById('productGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function prodSeed(str) {
