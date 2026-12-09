@@ -4548,21 +4548,15 @@
       return;
     }
 
-    const pageNums = [];
-    pageNums.push(1);
-    for (let p = catPage - 1; p <= catPage + 1; p++) {
-      if (p > 1 && p < totalPages) pageNums.push(p);
-    }
-    if (totalPages > 1) pageNums.push(totalPages);
-    const uniquePages = [...new Set(pageNums)].sort((a, b) => a - b);
+    const WINDOW_SIZE = 5;
+    let start = Math.max(1, catPage - Math.floor(WINDOW_SIZE / 2));
+    let end = Math.min(totalPages, start + WINDOW_SIZE - 1);
+    start = Math.max(1, end - WINDOW_SIZE + 1);
 
     let btns = '';
-    let prev = 0;
-    uniquePages.forEach(p => {
-      if (p - prev > 1) btns += `<span class="cat-page-ellipsis">…</span>`;
+    for (let p = start; p <= end; p++) {
       btns += `<button type="button" class="cat-page-btn${p === catPage ? ' active' : ''}" data-page="${p}">${p}</button>`;
-      prev = p;
-    });
+    }
 
     wrap.innerHTML = `
       <div class="cat-page-info">Página ${catPage} de ${totalPages} · ${totalItems} produto(s)</div>
