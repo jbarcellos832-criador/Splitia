@@ -630,7 +630,7 @@
 
   .product-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
   }
   .cat-pagination {
@@ -682,23 +682,21 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    padding: 12px;
   }
   .product-card img {
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 3;
     object-fit: contain;
     object-position: center;
     display: block;
     background: #fff;
-    border-radius: 12px;
   }
   .product-img-wrap { position: relative; }
   .product-badges { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; pointer-events: none; }
   .pc-badge { font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
-  .pc-badge-new { background: #e8f0ff; color: #2f6bff; }
+  .pc-badge-new { background: #e8f0ff; color: var(--blue); }
   .pc-badge-margin { background: #e6f9ef; color: #16a34a; }
-  .product-body { padding: 12px 2px 0; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .product-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
   .product-name {
     font-size: 14px;
     font-weight: 700;
@@ -740,7 +738,7 @@
   .btn-list {
     width: 100%;
     border: none;
-    background: #7c3aed;
+    background: var(--blue);
     color: #fff;
     font-weight: 800;
     font-size: 14px;
@@ -753,11 +751,11 @@
     margin-top: auto;
   }
   .btn-list:hover { filter: brightness(0.95); }
-  body.dark-mode .btn-list { background: #7c3aed; color: #fff; }
-  body.dark-mode .btn-list:hover { background: #6d28d9; filter: none; }
-  .btn-list-outline { background: #fff; color: #7c3aed; border: 1.5px solid #7c3aed; }
-  body.dark-mode .btn-list-outline { background: #fff; color: #7c3aed; border: 1.5px solid #7c3aed; }
-  body.dark-mode .btn-list-outline:hover { background: #f5f0ff; }
+  body.dark-mode .btn-list { background: var(--blue); color: #fff; }
+  body.dark-mode .btn-list:hover { filter: brightness(1.1); }
+  .btn-list-outline { background: #fff; color: var(--blue); border: 1.5px solid var(--blue); }
+  body.dark-mode .btn-list-outline { background: #fff; color: var(--blue); border: 1.5px solid var(--blue); }
+  body.dark-mode .btn-list-outline:hover { background: #e8f0ff; }
 
   /* ── Integrações ── */
   .intg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 24px; }
@@ -4538,7 +4536,7 @@
   const storeOptions = ['Todas as lojas', 'Mercado Livre', 'Shopee', 'Bling'];
   let storeIdx = 0;
 
-  const CAT_PAGE_SIZE = Infinity;
+  const CAT_PAGE_SIZE = 16;
   let catPage = 1;
 
   function renderPagination(totalItems) {
