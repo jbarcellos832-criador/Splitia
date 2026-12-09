@@ -134,6 +134,17 @@
 
   .nav-sep { height: 1px; background: rgba(255,255,255,0.07); margin: 10px 4px; }
 
+  /* ── Barra lateral no modo claro ── */
+  body:not(.dark-mode) .sidebar { background: #fff; border-right: 1px solid var(--card-border); }
+  body:not(.dark-mode) .brand { color: #0a0a0a; }
+  body:not(.dark-mode) .collapse-btn { border-color: var(--card-border); background: #f5f5f5; color: #555; }
+  body:not(.dark-mode) .nav-item { color: #555; }
+  body:not(.dark-mode) .nav-item:hover { background: #f2f2f2; color: #0a0a0a; }
+  body:not(.dark-mode) .nav-item.active { background: #f2f2f2; color: #0a0a0a; border-color: var(--card-border); }
+  body:not(.dark-mode) .nav-sep { background: var(--card-border); }
+  body:not(.dark-mode) .side-footer { background: #f5f5f5; border-color: var(--card-border); }
+  body:not(.dark-mode) .side-footer .who { color: #0a0a0a; }
+
   .caret { margin-left: auto; font-size: 11px; color: #888; transition: transform 0.15s; }
   .caret.open { transform: rotate(180deg); }
 
