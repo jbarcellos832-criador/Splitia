@@ -2888,7 +2888,7 @@
               <div class="step-num">1</div>
               <div>
                 <div class="step-name">Conectar loja de vendas</div>
-                <div class="step-text">Integre Mercado Livre, Shopee ou Bling para sincronizar pedidos e estoque.</div>
+                <div class="step-text">Integre Mercado Livre ou Shopee para sincronizar pedidos e estoque.</div>
               </div>
             </div>
             <div class="step-icons"><span>🏪</span><span>📦</span><span>🖥️</span></div>
@@ -3921,7 +3921,7 @@
     importadores:  { title: 'Importadores', sub: 'Gerencie seus importadores conectados.' },
     fornecedores:  { title: 'Fornecedores', sub: 'Acompanhe seus fornecedores e catálogos vinculados.' },
     pedidos:       { title: 'Pedidos', sub: 'Acompanhe o status de todos os seus pedidos.' },
-    integracoes:   { title: 'Integrações', sub: 'Conecte Mercado Livre, Shopee, Bling e outras plataformas.' },
+    integracoes:   { title: 'Integrações', sub: 'Conecte Mercado Livre e Shopee.' },
     financeiro:    { title: 'Financeiro & PIX', sub: 'Extrato, recargas e movimentações financeiras.' },
     ferramentas:   { title: 'Ferramentas', sub: 'Utilitários para otimizar sua operação.' },
     tendencias:    { title: 'Tendências', sub: 'Descubra os produtos em alta para vender.' },
@@ -4548,7 +4548,7 @@
 
   const productSortOptions = ['Mais recentes', 'Menor preço', 'Maior preço', 'Nome A-Z'];
   let productSortIdx = 0;
-  const storeOptions = ['Todas as lojas', 'Mercado Livre', 'Shopee', 'Bling'];
+  const storeOptions = ['Todas as lojas', 'Mercado Livre', 'Shopee'];
   let storeIdx = 0;
 
   const CAT_PAGE_SIZE = 16;
@@ -6044,12 +6044,6 @@
   const marketplaces = [
     { key: 'ml', name: 'Mercado Livre', logo: marketLogos.ml, logoBg: 'transparent', desc: 'Conecte sua conta do Mercado Livre e sincronize anúncios.', soon: false },
     { key: 'shopee', name: 'Shopee', logo: marketLogos.shopee, logoBg: 'transparent', desc: 'Conecte sua conta Shopee para sincronizar pedidos automaticamente.', soon: false },
-    { key: 'bling', name: 'Bling', logo: marketLogos.bling, logoBg: 'transparent', desc: 'Conecte sua conta Bling para gestão de estoque e NF-e.', soon: false },
-    { key: 'magalu', name: 'Magalu Marketplace', logo: marketLogos.magalu, logoBg: 'transparent', desc: 'Conecte sua conta seller da Magalu para sincronizar pedidos e produtos.', soon: true },
-    { key: 'tiktok', name: 'TikTok Shop', logo: marketLogos.tiktok, logoBg: 'transparent', desc: 'Venda seus produtos direto no TikTok Shop.', soon: true },
-    { key: 'shopify', name: 'Shopify', logo: marketLogos.shopify, logoBg: 'transparent', desc: 'Conecte sua loja Shopify para sincronizar pedidos e produtos.', soon: true },
-    { key: 'yampi', name: 'Yampi', logo: marketLogos.yampi, logoBg: 'transparent', desc: 'Conecte sua loja Yampi para sincronizar pedidos e produtos.', soon: true },
-    { key: 'amazon', name: 'Amazon', logo: marketLogos.amazon, logoBg: 'transparent', desc: 'Integração com Amazon Seller Central.', soon: true },
   ];
 
   function renderMarketplaces() {
