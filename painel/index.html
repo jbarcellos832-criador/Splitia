@@ -693,6 +693,11 @@
     background: #fff;
     border-radius: 12px;
   }
+  .product-img-wrap { position: relative; }
+  .product-badges { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; pointer-events: none; }
+  .pc-badge { font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+  .pc-badge-new { background: #e8f0ff; color: #2f6bff; }
+  .pc-badge-margin { background: #e6f9ef; color: #16a34a; }
   .product-body { padding: 12px 2px 0; display: flex; flex-direction: column; gap: 6px; flex: 1; }
   .product-name {
     font-size: 14px;
@@ -729,13 +734,13 @@
   .product-meta .supplier { font-size: 12.5px; font-weight: 700; color: var(--blue); text-align: right; }
   .product-supplier { font-size: 12.5px; font-weight: 600; color: var(--muted); }
   .product-price { display: flex; align-items: baseline; gap: 6px; margin: 4px 0 8px; }
-  .product-price-label { font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
-  .product-price-value { font-size: 20px; font-weight: 900; letter-spacing: -0.01em; color: #0a0a0a; }
-  body.dark-mode .product-price-value { color: #ffffff; }
+  .product-price-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .product-price-value { font-size: 17px; font-weight: 900; letter-spacing: -0.01em; color: #0a0a0a; }
+  body.dark-mode .product-price-value { color: #0a0a0a; }
   .btn-list {
     width: 100%;
     border: none;
-    background: #0a0a0a;
+    background: #7c3aed;
     color: #fff;
     font-weight: 800;
     font-size: 14px;
@@ -748,8 +753,11 @@
     margin-top: auto;
   }
   .btn-list:hover { filter: brightness(0.95); }
-  body.dark-mode .btn-list { background: #ffffff; color: #0a0a0a; }
-  body.dark-mode .btn-list:hover { background: #e6e6e6; filter: none; }
+  body.dark-mode .btn-list { background: #7c3aed; color: #fff; }
+  body.dark-mode .btn-list:hover { background: #6d28d9; filter: none; }
+  .btn-list-outline { background: #fff; color: #7c3aed; border: 1.5px solid #7c3aed; }
+  body.dark-mode .btn-list-outline { background: #fff; color: #7c3aed; border: 1.5px solid #7c3aed; }
+  body.dark-mode .btn-list-outline:hover { background: #f5f0ff; }
 
   /* ── Integrações ── */
   .intg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 24px; }
@@ -4585,6 +4593,12 @@
     document.getElementById('productGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  function prodSeed(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+    return h;
+  }
+
   function renderProducts(filterTab, term, resetPage) {
     if (resetPage !== false) catPage = 1;
     const grid = document.getElementById('productGrid');
@@ -4607,20 +4621,31 @@
     if (catPage > totalPages) catPage = totalPages;
     const pageList = list.slice((catPage - 1) * CAT_PAGE_SIZE, catPage * CAT_PAGE_SIZE);
 
-    grid.innerHTML = pageList.map((p, i) => `
+    grid.innerHTML = pageList.map((p, i) => {
+      const margem = Math.round(40 + (prodSeed(p.name) % 35));
+      const isNew = prodSeed(p.name) % 3 !== 0;
+      const published = !!p.cadastrado;
+      return `
       <div class="product-card">
-        <img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async">
+        <div class="product-img-wrap">
+          <img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async">
+          <div class="product-badges">
+            ${isNew ? '<span class="pc-badge pc-badge-new">Lançamento</span>' : ''}
+            <span class="pc-badge pc-badge-margin">margem ~${margem}%</span>
+          </div>
+        </div>
         <div class="product-body">
           <div class="product-name">${p.name}</div>
           <div class="product-supplier">Fornecedor · Rio de Janeiro</div>
           <div class="product-price">
-            <span class="product-price-label">Custo</span>
             <span class="product-price-value">${fmtPrice(p.price)}</span>
+            <span class="product-price-label">seu custo</span>
           </div>
-          <button class="btn-list" data-idx="${products.indexOf(p)}">Anunciar</button>
+          <button class="btn-list${published ? ' btn-list-outline' : ''}" data-idx="${products.indexOf(p)}">${published ? 'Ver produto' : 'Publicar'}</button>
         </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
 
     renderPagination(list.length);
   }
