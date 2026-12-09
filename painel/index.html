@@ -4626,7 +4626,7 @@
       return `
       <div class="product-card">
         <div class="product-img-wrap">
-          <img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async">
+          <img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${p.img}';">
           <div class="product-badges">
             ${isNew ? '<span class="pc-badge pc-badge-new">Lançamento</span>' : ''}
             <span class="pc-badge pc-badge-margin">margem ~${margem}%</span>
