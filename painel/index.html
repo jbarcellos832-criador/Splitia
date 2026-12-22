@@ -3529,6 +3529,11 @@
             <span>Taxas pré-preenchidas para <strong id="pfFeesMarketName">Shopee</strong> — ajuste abaixo se precisar.</span>
           </div>
 
+          <div class="pf-fees-note" id="pfCatalogRiskNote" style="display:none; border-color:#f3b94a; background:#fff8e8;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#b8750a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+            <span>Esse é um produto genérico e comum no Mercado Livre — ele pode cair no <strong>catálogo compartilhado</strong>, onde o ML mostra em destaque só um vendedor por vez (pode não ser você). Pra competir melhor, ative frete grátis e mantenha preço competitivo.</span>
+          </div>
+
           <div class="pf-section-label">2. Título do produto</div>
           <div class="pf-field">
             <input type="text" id="pfTitleInput">
@@ -5184,6 +5189,11 @@
     else pfState.markets.add(key);
     applyMarketFees();
     if (pfState.markets.has('ml')) document.getElementById('pfComissao').value = listingTypes[pfState.listingType];
+    const prod = products[pfState.productIdx];
+    if (prod) {
+      document.getElementById('pfCatalogRiskNote').style.display =
+        (pfState.markets.has('ml') && isCatalogRiskProduct(prod.name)) ? '' : 'none';
+    }
     renderMarketGrid();
     updateListingTypes();
     recalcSummary();
@@ -5348,6 +5358,22 @@
   function pageAfiliadosEl() { return document.getElementById('page-afiliados'); }
   function pageGenericEl() { return document.getElementById('page-generic'); }
 
+  // Palavras que indicam produto genérico/commodity, com chance maior de
+  // cair no catálogo compartilhado do Mercado Livre (onde só 1 vendedor
+  // aparece em destaque por vez, e os demais ficam escondidos).
+  const CATALOG_RISK_WORDS = [
+    'alicate', 'chave', 'afiador', 'amolador', 'parafusadeira', 'furadeira',
+    'multimetro', 'multímetro', 'manometro', 'manômetro', 'calibrador',
+    'carregador', 'cabo usb', 'capinha', 'capa protetora', 'capa de celular',
+    'fone de ouvido', 'mouse', 'teclado', 'pilha', 'bateria', 'adaptador',
+    'suporte celular', 'suporte universal', 'lanterna', 'fita adesiva',
+    'fita dupla face', 'luva', 'termometro', 'termômetro',
+  ];
+  function isCatalogRiskProduct(name) {
+    const n = String(name || '').toLowerCase();
+    return CATALOG_RISK_WORDS.some(w => n.includes(w));
+  }
+
   function openProductForm(idx) {
     const p = products[idx];
     pfState.productIdx = idx;
@@ -5361,6 +5387,9 @@
     document.getElementById('pfAntecipacao').value = (p.antecipacao !== undefined) ? p.antecipacao : 0;
     document.getElementById('pfMargem').value = (p.margem !== undefined) ? p.margem : 30;
     applyMarketFees(p);
+
+    const catalogNote = document.getElementById('pfCatalogRiskNote');
+    catalogNote.style.display = (pfState.markets.has('ml') && isCatalogRiskProduct(p.name)) ? '' : 'none';
 
     renderMarketGrid();
     updateListingTypes();
