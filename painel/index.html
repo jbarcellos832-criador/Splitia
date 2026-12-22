@@ -3641,6 +3641,10 @@
           <div class="pub-success-title">Produto publicado!</div>
           <div class="pub-success-sub">Seu anúncio está no ar em <strong id="pubSuccessMarketName">Mercado Livre</strong>.</div>
           <div class="pub-success-logo" id="pubSuccessLogo"></div>
+          <div class="pf-fees-note" id="pubCatalogWarning" style="display:none; border-color:#f3b94a; background:#fff8e8; text-align:left; margin: 14px 0;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#b8750a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+            <span>Atenção: esse produto caiu no catálogo compartilhado do Mercado Livre. Seu anúncio está no ar certinho, mas o ML pode mostrar outro vendedor em destaque na página pública — a venda só cai pra você se o comprador escolher especificamente o seu anúncio.</span>
+          </div>
           <div class="pub-success-actions">
             <a class="pub-btn-view" id="pubViewListingBtn" href="#" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -5515,6 +5519,7 @@
           return;
         }
         viewListingUrl = result.permalink;
+        document.getElementById('pubCatalogWarning').style.display = result.catalogMatched ? '' : 'none';
       }
       document.getElementById('pubViewListingBtn').href = viewListingUrl;
       products[idx].cadastrado = true;
@@ -5653,7 +5658,7 @@
       if (!res.ok || !data.ok) {
         return { ok: false, message: data.message || data.error || 'Falha ao publicar.' };
       }
-      return { ok: true, permalink: data.permalink };
+      return { ok: true, permalink: data.permalink, catalogMatched: !!data.catalogMatched };
     } catch (err) {
       return { ok: false, message: err.message };
     }
