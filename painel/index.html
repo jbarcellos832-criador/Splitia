@@ -5588,7 +5588,11 @@
       const images = await Promise.all(
         rawImages.map((dataUrl, i) => varyImageForAccount(dataUrl, makeAccountRng(userId, p.name + '::img' + i)))
       );
-      const preco = Number(document.getElementById('pfPreco').textContent.replace(/[^\d,.-]/g, '').replace(',', '.')) || p.price;
+      let preco = Number(document.getElementById('pfPreco').textContent.replace(/[^\d,.-]/g, '').replace(',', '.'));
+      if (!Number.isFinite(preco) || preco <= 0) preco = p.price;
+      // Mercado Livre recusa títulos acima de 60 caracteres com um erro
+      // genérico de integração — corta aqui pra nunca mandar título inválido.
+      const title = String(p.name || '').trim().slice(0, 60).trim();
 
       const res = await fetch(`${SUPABASE_URL}/functions/v1/ml-publish`, {
         method: 'POST',
@@ -5598,8 +5602,9 @@
         },
         body: JSON.stringify({
           userId,
-          title: p.name,
+          title,
           price: preco,
+          quantity: 1,
           description,
           images,
         }),
