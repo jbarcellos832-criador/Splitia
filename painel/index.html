@@ -5649,7 +5649,10 @@
           userId,
           title,
           price: preco,
-          quantity: 1,
+          // Estoque alto ajuda a competir melhor quando o produto cai em
+          // catálogo compartilhado (o ML leva disponibilidade em conta) —
+          // como é dropshipping, não há motivo pra anunciar só 1 unidade.
+          quantity: 50,
           description,
           images,
         }),
