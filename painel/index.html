@@ -5683,7 +5683,12 @@
       title.textContent = `${orders.length} pedido${orders.length > 1 ? 's' : ''} aguardando compra no fornecedor`;
       list.innerHTML = orders.map(o => {
         const local = [o.buyerCity, o.buyerState].filter(Boolean).join(' - ');
-        const supplierUrl = `https://lista.mercadolivre.com.br/${encodeURIComponent(o.title)}`;
+        // Quando o pedido tem o produto de catálogo vinculado, manda direto
+        // pra página oficial do catálogo (compara ofertas reais de outros
+        // vendedores do mesmo produto) em vez de uma busca por texto solto.
+        const supplierUrl = o.catalogProductId
+          ? `https://www.mercadolivre.com.br/p/${encodeURIComponent(o.catalogProductId)}`
+          : `https://lista.mercadolivre.com.br/${encodeURIComponent(o.title)}?_OrderId=PRICE`;
         return `
           <div class="ml-order-row">
             <div class="ml-order-row-info">
