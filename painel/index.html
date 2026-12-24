@@ -5635,7 +5635,7 @@
       const data = await res.json();
       if (!res.ok || !data.ok) {
         const baseMsg = data.message || data.error || 'Falha ao publicar.';
-        const detail = data.detail ? ` (${String(data.detail).slice(0, 300)})` : '';
+        const detail = data.detail ? ` (${String(data.detail).slice(0, 600)})` : '';
         return { ok: false, message: baseMsg + detail };
       }
       return { ok: true, permalink: data.permalink, catalogMatched: !!data.catalogMatched };
