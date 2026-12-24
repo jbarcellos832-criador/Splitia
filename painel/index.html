@@ -5588,6 +5588,9 @@
       const { data: userData } = await supabaseClient.auth.getUser();
       const userId = userData && userData.user ? userData.user.id : null;
       if (!userId) return { ok: false, message: 'Usuário não autenticado.' };
+      const { data: sessionData } = await supabaseClient.auth.getSession();
+      const accessToken = sessionData && sessionData.session ? sessionData.session.access_token : null;
+      if (!accessToken) return { ok: false, message: 'Sessão expirada, faça login novamente.' };
 
       const p = products[idx];
       const imagePaths = (p.images && p.images.length) ? p.images : [p.img];
@@ -5614,7 +5617,8 @@
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+          Authorization: `Bearer ${accessToken}`,
+          apikey: SUPABASE_PUBLISHABLE_KEY,
         },
         body: JSON.stringify({
           userId,
@@ -5657,12 +5661,16 @@
       const { data: userData } = await supabaseClient.auth.getUser();
       const userId = userData && userData.user ? userData.user.id : null;
       if (!userId) { box.style.display = 'none'; return; }
+      const { data: sessionData } = await supabaseClient.auth.getSession();
+      const accessToken = sessionData && sessionData.session ? sessionData.session.access_token : null;
+      if (!accessToken) { box.style.display = 'none'; return; }
 
       const res = await fetch(`${SUPABASE_URL}/functions/v1/ml-orders-sync`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+          Authorization: `Bearer ${accessToken}`,
+          apikey: SUPABASE_PUBLISHABLE_KEY,
         },
         body: JSON.stringify({ userId }),
       });
