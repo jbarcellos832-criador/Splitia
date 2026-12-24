@@ -5634,7 +5634,9 @@
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
-        return { ok: false, message: data.message || data.error || 'Falha ao publicar.' };
+        const baseMsg = data.message || data.error || 'Falha ao publicar.';
+        const detail = data.detail ? ` (${String(data.detail).slice(0, 300)})` : '';
+        return { ok: false, message: baseMsg + detail };
       }
       return { ok: true, permalink: data.permalink, catalogMatched: !!data.catalogMatched };
     } catch (err) {
