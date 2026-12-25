@@ -5650,11 +5650,11 @@
   // Roda em lotes pra não estourar o tempo da função, salva o resultado
   // final num bucket público (catalog-images/results.json) pra conferência
   // depois. Só a conta do dono do SaaS pode rodar.
-  const CATALOG_IMAGES_ADMIN_EMAIL = 'jbarcellos832@gmail.com';
+  const CATALOG_IMAGES_ADMIN_EMAILS = ['jbarcellos832@gmail.com', 'splitia@gmail.com'];
   async function enrichCatalogImages() {
     const { data: userData } = await supabaseClient.auth.getUser();
     const email = userData && userData.user ? userData.user.email : null;
-    if (!email || email.toLowerCase() !== CATALOG_IMAGES_ADMIN_EMAIL) {
+    if (!email || !CATALOG_IMAGES_ADMIN_EMAILS.includes(email.toLowerCase())) {
       console.warn('enrichCatalogImages: restrito à conta do admin.');
       return;
     }
