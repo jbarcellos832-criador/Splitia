@@ -5745,17 +5745,18 @@
       title.textContent = `${orders.length} pedido${orders.length > 1 ? 's' : ''} aguardando compra no fornecedor`;
       list.innerHTML = orders.map(o => {
         const local = [o.buyerCity, o.buyerState].filter(Boolean).join(' - ');
-        // Quando o pedido tem o produto de catálogo vinculado, manda direto
-        // pra página oficial do catálogo (compara ofertas reais de outros
-        // vendedores do mesmo produto) em vez de uma busca por texto solto.
-        const supplierUrl = o.catalogProductId
-          ? `https://www.mercadolivre.com.br/p/${encodeURIComponent(o.catalogProductId)}`
-          : `https://lista.mercadolivre.com.br/${encodeURIComponent(o.title)}?_OrderId=PRICE`;
+        // A página de catálogo (/p/{id}) mostra o preço de quem ganha a
+        // "buy box", que costuma ser perto do preço de venda (varejo), não
+        // do custo estimado no nosso catálogo. Uma busca normal ordenada do
+        // mais barato pro mais caro dá mais chance de achar perto do custo.
+        const supplierUrl = `https://lista.mercadolivre.com.br/${encodeURIComponent(o.title)}?_OrderId=PRICE`;
+        const custoMatch = products.find(p => p.name === o.title);
+        const custoTxt = custoMatch ? ` · custo estimado ${fmtPrice(custoMatch.price)}` : '';
         return `
           <div class="ml-order-row">
             <div class="ml-order-row-info">
               <strong>${escapeHtml(o.title)}</strong>
-              Pedido #${escapeHtml(o.orderId)}${local ? ' · entregar em ' + escapeHtml(local) : ''}
+              Pedido #${escapeHtml(o.orderId)}${local ? ' · entregar em ' + escapeHtml(local) : ''}${custoTxt}
             </div>
             <button type="button" class="ml-order-buy-btn" onclick="window.open('${supplierUrl}', '_blank')">Comprar no fornecedor</button>
           </div>`;
