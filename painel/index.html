@@ -5693,13 +5693,19 @@
       await new Promise(r => setTimeout(r, 400));
     }
 
-    const blob = new Blob([JSON.stringify(allResults)], { type: 'application/json' });
-    const { error: uploadError } = await supabaseClient.storage
-      .from('catalog-images')
-      .upload('results.json', blob, { upsert: true, contentType: 'application/json' });
-    if (uploadError) {
-      console.error('Erro ao salvar resultado:', uploadError.message);
-      alert('Deu erro ao salvar o resultado: ' + uploadError.message);
+    const saveRes = await fetch(`${SUPABASE_URL}/functions/v1/ml-catalog-images`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${accessToken}`,
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+      },
+      body: JSON.stringify({ action: 'save', results: allResults }),
+    });
+    const saveData = await saveRes.json();
+    if (!saveRes.ok || !saveData.ok) {
+      console.error('Erro ao salvar resultado:', saveData.error);
+      alert('Deu erro ao salvar o resultado: ' + (saveData.error || 'erro desconhecido'));
       return;
     }
     const matched = allResults.filter(r => r.images && r.images.length).length;
